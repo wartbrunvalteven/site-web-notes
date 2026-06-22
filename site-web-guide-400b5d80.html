@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>日常竞彩 · 知识参考页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #faf8f4;
+            font-family: system-ui, 'Segoe UI', 'Noto Sans', Roboto, 'Helvetica Neue', sans-serif;
+            color: #2f2e2b;
+            line-height: 1.7;
+            padding: 0 1.2rem;
+        }
+
+        .page {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 2rem 0 3.5rem;
+        }
+
+        /* ---- 顶部导航 ---- */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 0 1.2rem;
+            border-bottom: 1px solid #e5dfd5;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            gap: 0.5rem 1rem;
+        }
+
+        .top-nav .logo-area {
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            font-size: 1.1rem;
+            color: #6b5f50;
+        }
+
+        .top-nav .logo-area span {
+            background: #d9d0c2;
+            padding: 0.1rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: #3b352e;
+            margin-left: 0.4rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.2rem 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4f473d;
+            font-size: 0.95rem;
+            padding: 0.2rem 0;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #b3a187;
+        }
+
+        .nav-links .active {
+            border-bottom-color: #8f7b62;
+            font-weight: 500;
+        }
+
+        /* ---- 内容板块 ---- */
+        .hero-tag {
+            background: #f1ece4;
+            padding: 1.8rem 2rem 2.2rem;
+            border-radius: 28px 8px 28px 8px;
+            margin-bottom: 2.8rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .hero-tag h1 {
+            font-size: 2rem;
+            font-weight: 500;
+            letter-spacing: -0.3px;
+            color: #322c24;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-tag .sub {
+            font-size: 1rem;
+            color: #5f5547;
+            max-width: 68%;
+        }
+
+        .intro-block {
+            margin-bottom: 2.4rem;
+            font-size: 1.02rem;
+        }
+
+        .intro-block p {
+            margin-bottom: 1.1rem;
+        }
+
+        .intro-block strong {
+            color: #4d3f2f;
+            font-weight: 600;
+        }
+
+        .reference-quote {
+            background: #f3efe9;
+            border-left: 6px solid #bfb09b;
+            padding: 1.2rem 1.8rem;
+            margin: 1.8rem 0 2.4rem;
+            border-radius: 0 16px 16px 0;
+            font-style: normal;
+            color: #3e382f;
+        }
+
+        .reference-quote p {
+            margin-bottom: 0.2rem;
+        }
+
+        .reference-quote cite {
+            display: block;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #6f614f;
+        }
+
+        /* --- 三个场景卡片 --- */
+        .scenes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.5rem;
+            margin: 2.4rem 0 2.8rem;
+        }
+
+        .scene-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.6rem 1.2rem 1.8rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.02), 0 1px 4px rgba(0,0,0,0.04);
+            border: 1px solid #ebe5db;
+            transition: transform 0.1s ease;
+        }
+
+        .scene-card:hover {
+            transform: translateY(-4px);
+            border-color: #d6cbbe;
+        }
+
+        .scene-card h3 {
+            font-size: 1.3rem;
+            font-weight: 480;
+            letter-spacing: -0.2px;
+            margin-bottom: 0.7rem;
+            color: #3b3329;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .scene-card p {
+            font-size: 0.95rem;
+            color: #4d453b;
+        }
+
+        .scene-card .meta-tip {
+            background: #f4efe8;
+            margin-top: 1rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 0.8rem;
+            color: #5f5240;
+        }
+
+        /* --- 常见说明 / FAQ 摘要 --- */
+        .faq-mini {
+            margin: 2.6rem 0 2rem;
+            padding: 1.2rem 0;
+            border-top: 1px solid #e3dbcf;
+        }
+
+        .faq-mini h2 {
+            font-size: 1.3rem;
+            font-weight: 450;
+            margin-bottom: 1.2rem;
+            color: #3a3228;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            padding: 0.8rem 0 0.6rem 1.2rem;
+            border-left: 3px solid #d1c5b4;
+            background: #f8f4ed;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .faq-item strong {
+            display: block;
+            font-weight: 550;
+            color: #3b3227;
+            margin-bottom: 0.15rem;
+        }
+
+        .faq-item p {
+            color: #50473c;
+            font-size: 0.95rem;
+        }
+
+        .faq-item .more-ref {
+            font-size: 0.85rem;
+            margin-top: 0.2rem;
+            color: #7c6f5c;
+        }
+
+        .inline-link-wrap {
+            background: #f0e9df;
+            padding: 1.2rem 1.6rem;
+            border-radius: 30px;
+            margin: 2rem 0 1rem;
+            display: inline-block;
+        }
+
+        .inline-link-wrap a {
+            color: #4a3e2e;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-color: #b7a894;
+            font-weight: 450;
+        }
+
+        .inline-link-wrap a:hover {
+            color: #1f1a14;
+            text-decoration-color: #7e6b52;
+        }
+
+        .footnote {
+            margin-top: 2.8rem;
+            padding-top: 1.4rem;
+            border-top: 1px dashed #d9cec0;
+            font-size: 0.88rem;
+            color: #695e4e;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.8rem;
+        }
+
+        .footnote small {
+            opacity: 0.8;
+        }
+
+        /* 响应式 */
+        @media (max-width: 520px) {
+            .top-nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .hero-tag h1 {
+                font-size: 1.7rem;
+            }
+            .hero-tag .sub {
+                max-width: 100%;
+            }
+            .scenes-grid {
+                grid-template-columns: 1fr;
+            }
+            .reference-quote {
+                padding: 1rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <!-- 导航 -->
+    <header class="top-nav">
+        <div class="logo-area">
+            📋 竞彩阅读 <span>日常版</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active">首页</a>
+            <a href="#">对照表</a>
+            <a href="#">延伸</a>
+            <a href="#">常见</a>
+        </div>
+    </header>
+
+    <!-- hero -->
+    <div class="hero-tag">
+        <h1>查询 · 对照 · 延伸阅读</h1>
+        <div class="sub">从日常竞彩信息中提取知识点，方便随手翻阅与理解框架。</div>
+    </div>
+
+    <!-- 介绍段落 -->
+    <div class="intro-block">
+        <p>竞彩相关的信息往往散见于不同页面，若能将基础规则、典型数值、常用表达放在一处，日常对照会省去不少来回切换的时间。<strong>以知识型视角看待竞彩</strong>，本质是理解概率表达与赛事数据的对应关系，而非追求短期结果。</p>
+        <p>无论是初次接触相关概念，还是想系统梳理竞彩中的常见术语，都可以将这里视为一个轻量的案头参考。下文从三个典型场景切入，并附有常见说明摘要。</p>
+    </div>
+
+    <!-- 引用提示框 -->
+    <div class="reference-quote">
+        <p>「一场比赛的数值波动背后，既有球队状态、伤病等基本面，也包含市场预期的动态修正。理解这些，比单纯关注数值本身更有长期价值。」</p>
+        <cite>—— 摘自《赛事数据阅读笔记》</cite>
+    </div>
+
+    <!-- 三个场景模块 -->
+    <div class="scenes-grid">
+        <div class="scene-card">
+            <h3>📊 日常查询</h3>
+            <p>快速查找某场比赛的让球、大小分、胜平负等基础框架，对比不同平台提供的参考数值。适合赛前做粗略归类。</p>
+            <div class="meta-tip">约 70% 查询集中在主流联赛</div>
+        </div>
+        <div class="scene-card">
+            <h3>📋 对照释义</h3>
+            <p>当遇到不熟悉的表达（例如“让球胜平负”“半全场”），可通过对照表理解名称对应的具体玩法，减少误读。</p>
+            <div class="meta-tip">新用户先看释义再应用</div>
+        </div>
+        <div class="scene-card">
+            <h3>📖 延伸阅读</h3>
+            <p>从一场比赛的数值切入，了解其背后涉及的赛制、历史交锋、主客场差异等背景，积累长期知识。</p>
+            <div class="meta-tip">适合深度关注者</div>
+        </div>
+    </div>
+
+    <!-- 常见说明 FAQ 摘要 -->
+    <div class="faq-mini">
+        <h2>📌 常见说明 · 摘要</h2>
+
+        <div class="faq-item">
+            <strong>让球数值的含义</strong>
+            <p>让球方需净胜超过指定球数才算获胜（例如让一球），具体数值以页面标注为准。不同比赛让球可能不同。</p>
+            <div class="more-ref">可参考 <a href="https://site-web-jcw.com" style="text-decoration: underline; color: #4f4436;">竞彩网</a> 中对应赛事的让球详情。</div>
+        </div>
+
+        <div class="faq-item">
+            <strong>胜平负与让球胜平负</strong>
+            <p>胜平负指不考虑让球的赛果；让球胜平负则在赛果基础上加入让球调整。两者是独立的选项，注意区分。</p>
+        </div>
+
+        <div class="faq-item">
+            <strong>数值波动反映什么？</strong>
+            <p>受投注分布、球队最新动态、市场情绪等影响，数值会动态调整。建议关注临场变化，但不宜过度解读短期波动。</p>
+        </div>
+    </div>
+
+    <!-- 嵌入链接句子（自然） -->
+    <div class="inline-link-wrap">
+        <span>📎 如需查阅完整赛事数值与即时数据，可前往 </span>
+        <a href="https://site-web-jcw.com">竞彩网</a>
+        <span> 获取每日更新。</span>
+    </div>
+
+    <!-- 再加一段承接介绍 -->
+    <p style="margin: 1.6rem 0 0.6rem; font-size: 0.98rem; color: #51483c;">
+        以上内容仅作为知识梳理与日常对照参考，不构成任何形式的建议。竞彩相关数据应以各信息源实时展示为准，读者可根据自身需要选择性使用。
+    </p>
+
+    <!-- 底部 -->
+    <div class="footnote">
+        <span>内容方向 · 轻量导航式</span>
+        <small>参考编号 · 20250410</small>
+    </div>
+</div>
+</body>
+</html>
